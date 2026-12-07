@@ -3,7 +3,7 @@ title: GRASS Earth observation tools
 message: >-
   If you use this software, please cite the archived release using the metadata
   from this file.
-type: software
+type: documentation
 authors:
   - given-names: Paulo
     family-names: van Breugel
@@ -15,12 +15,7 @@ url: 'https://github.com/ecodiv/grass-eo-tools'
 abstract:
 keywords:
   - GRASS
-  - Earth observation
-  - remote sensing
-  - geospatial data science
-  - satellite imagery
-  - STAC
-  - reproducible workflows
-  - lidar
   - GIS
-license: GPL-2.0-or-later
+  - species distribution modelling
+  - machine learning
+license: CC BY-SA 4.0

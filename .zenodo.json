@@ -1,0 +1,11 @@
+  "title": "sdm in grass",
+  "description": "The source of the Species distribution modeling using Maxent in GRASS GIS reader.",
+  "license": "CC BY-SA 4.0",
+  "creators": [
+    {
+      "name": "van Breugel, Paulo",
+      "affiliation": "HAS green academy",
+      "orcid": "0000-0001-9579-0831"
+    }
+  ]
+}
