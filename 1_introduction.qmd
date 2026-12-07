@@ -10,7 +10,7 @@ This tutorial assumes basic knowledge of species distribution modeling (SDM) and
 
 ## Using the reader
 
-This reader guides you step by step through the species modeling process. The examples demonstrate how to execute functions via the command line [{{< fa solid terminal >}}]{.paneltabcolor}, Python scripts [{{< fa brands python >}}]{.paneltabcolor}, and the GUI dialogs [{{< fa regular window-restore >}}]{.paneltabcolor}. If there is a [{{< fa question >}}]{.paneltabcolor} tab, click it for tips or code explanations.
+This reader guides you step by step through the species modeling process. The examples demonstrate how to execute functions via the command line [{{< fa solid terminal >}}]{.paneltabcolor}, Python scripts [{{< fa brands python >}}]{.paneltabcolor}, and the GUI dialogs [{{< fa regular display >}}]{.paneltabcolor}. If there is a [{{< fa question >}}]{.paneltabcolor} tab, click it for tips or code explanations.
 
 ::: {.callout-warning  appearance="simple"}
 
@@ -48,13 +48,13 @@ Before diving into this reader, make sure to install GRASS, Maxent, and Java. Be
 
 ### GRASS software
 
-Visit the GRASS website and navigate to the [download page](https://grass.osgeo.org/download/) for your operating system via the menu. Be sure to use the stable release (at the time of writing, this is version 8.4.2).
+Visit the GRASS website and navigate to the [download page](https://grass.osgeo.org/download/) for your operating system via the menu. Be sure to use the stable release (at the time of writing, this is version 8.5).
 
 ::: {.callout-tip appearance="simple" collapse="true"}
 Note that if you already have QGIS installed on your Windows system, there’s a good chance you also have GRASS installed. In that case, simply check whether the latest version is installed.
 :::
 
-For Windows users, the [download page](https://grass.osgeo.org/download/windows/) offers two main options: the standalone winGRASS installer and the OSGeo4W installer. I recommend using the OSGeo4W installer, as it allows you to install a wide range of open-source geospatial software packages, including QGIS and GDAL/OGR. Additionally, it provides a more convenient way to keep your software up to date.
+For Windows users, go to the [download page](https://grass.osgeo.org/download/windows/) and download the OSGeo4W (version 2) installer. It not only allows you to install GRASS, but a wide range of open-source geospatial software packages, including QGIS and GDAL/OGR. Additionally, it provides a convenient way to keep your software up to date.
 
 
 ### GRASS addons {#sec-addons}
@@ -109,7 +109,7 @@ gs.run_command("g.extension", extension="r.boxplot")
 gs.run_command("g.extension", extension="v.scatterplot")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Follow the steps shown in the video below to install the r.maxent.train addon. Repeat the same procedure for the remaining addons. Once installed, the addons are immediately available for use; however, a restart of GRASS GIS may be required for them to appear in the toolbox.
 
@@ -144,13 +144,13 @@ Make sure you know where you have extracted the *Maxent.jar* file. You need to p
 gs.run_command("r.maxent.setup", maxent="path-to-file/maxent.jar")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `r.maxent.setup` module dialog and run it with the following parameter settings.
 
 | Parameter | Value                   |
 |-----------|-------------------------|
-| maxent    | path-to-file/maxent.jar |
+| maxent    | path-to-file/maxent.jar | 
 
 Note that you can also use the browse button in the `r.maxent.setup` module dialog to find the file.
 :::
@@ -209,7 +209,7 @@ r.maxent.setup -j
 gs.run_command("r.maxent.setup", flags="j")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `r.maxent.setup` module dialog and run it with the following parameter settings.
 
@@ -273,7 +273,7 @@ r.maxent.setup java=path-to-java/java.exe
 gs.run_command("r.maxent.setup", java="path-to-java/java.exe")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `r.maxent.setup` module dialog and run it with the following parameter settings.
 

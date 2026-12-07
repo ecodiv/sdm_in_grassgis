@@ -11,15 +11,18 @@ For this tutorial, we will download and import various data layers that we need 
 
 ## The database {#sec-creatingadatabase}
 
-Once you have started GRASS, the first thing you normally do is to open the GRASS database, or to create a new one to do for this tutorial is to create a new GRASS database called [GRASSdb]{.style-data}. Next, create a new project called [SDM]{.style-data} with the coordinate reference system (CRS) [WGS84 lat/lon]{.style-parameter} ([EPSG 4326](https://epsg.io/4326)). The easiest way to do this is using the GUI, but if you want to make it part of an automated process, you can do this in Python as well.
+The data you use in GRASS is stored in a database. Each database consists of one or more projects. These are containers in which you store data with the same projection/coordinate reference system (CRS). Each project consists of one or more mapsets, which you can use to further organize your data. For more details, see @sec-dbstructure. 
+
+So, once you have started GRASS, the first thing you normally do is to open a project in a GRASS database. For this tutorial, you will create a new GRASS database called [GRASSdb]{.style-data} with a project called [SDM]{.style-data}. The project will have the coordinate reference system (CRS) [WGS84 lat/lon]{.style-parameter} ([EPSG 4326](https://epsg.io/4326)). The easiest way to do this is using the GUI, but if you want to make it part of an automated process, you can do this in Python as well.
 
 ::: {#exm-2vSeGTk3HW .hiddendiv}
 :::
 
 ::: panel-tabset
-## {{< iconify carbon gui size=lg >}}
 
-{{< video "https://ecodiv.earth/share/sdm_in_grassgis/create_project.mp4" >}}
+## {{< fa regular display >}}
+
+{{< video "https://ecodiv.earth/share/sdm_in_grassgis/create_GRASS_project.mp4" >}}
 
 ## {{< fa brands python >}}
 
@@ -41,19 +44,21 @@ gs.run_command("g.mapset", mapset="PERMANENT", project="SDM")
 ## {{< fa question >}}
 
 Replace the `path_to_directory` with the path to the directory where you want to create the database. Note, on Windows, paths are written using backslashes (\\) as the separator between folder names. On Unix based operating system such as macOS, Linux, and BSDs, the forward slash (/) is used as the path separator.
+
 :::
 
 Now that you have your database ready, you can start with the next step, which is getting and preparing the input data for the species distribution modeling.
 
 ## Working directory {#sec-workingdirectory}
 
-Some GRASS GIS modules require a file as input or produce a file as output. You can always specify the full file path. However, if you define a working directory and store your files there, you only need to provide paths relative to that directory.
+Every time you import data, you need to specify where the input file is located. When exporting data, you need to specify where the output file should be saved. You can provide the full path each time, but it is more convenient to set a fixed **working directory**. You can then use paths relative to that directory.
 
-It is therefore recommended to create your own dedicated working directory and use it to store the downloaded data. The working directory is the folder where GRASS looks for input files and where it writes output files, helping to keep your project organized and your data management efficient.
+It is therefore recommended to create a separate working directory for this tutorial and use it to store downloaded and exported files. The working directory is an ordinary folder on your computer and is not part of the GRASS database. Do not confuse it with a **mapset**, which is part of the GRASS database and is used to organize GRASS data.
 
 ::: {.callout-warning appearance="simple"}
-Never use the GRASS database directory, that you created in the previous section, for this. The GRASS directory is for GRASS data only
+Never use the GRASS database directory you created in the previous section as your working directory. The GRASS database is reserved exclusively for data managed from within GRASS.
 :::
+
 
 ::: {#exm-qpbGaVxfYh .hiddendiv}
 :::
@@ -74,7 +79,7 @@ import os
 os.chdir("replace-for-path-to-working-directory")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 The working directory can also be changed in wxGUI menu [Settings → GRASS working environment → Change working directory]{.style-menu}
 
@@ -126,7 +131,7 @@ gs.run_command(
 
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open  [File → v.in.ogr]{.style-menu} menu or [Toolbox → v.in.ogr]{.style-menu} and on the first tab [Required]{.style-menu} find the GeoPackage you just downloaded. Or, if you copied the file to your working directory, you can simply fill in the name of the file under the [Source input]{.style-menu}.
 
@@ -197,7 +202,7 @@ gs.run_command(
 )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `r.in.gdal` from the [File]{.style-menu} menu or from the [Toolbox]{.style-menu} and on the first tab [Required]{.style-menu} 
 
@@ -259,7 +264,7 @@ gs.run_command(
 )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Type in `g.mapset` in the console to open the dialog, and use the following parameter settings.
 
@@ -330,7 +335,7 @@ gs.run_command(
 )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `v.in.gbif` dialog, and run it with the following parameter settings:
 
@@ -385,7 +390,7 @@ gs.run_command("g.rename", vector="temp,occurrences", overwrite=True)
 ```
 
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `v.db.droprow` dialog, and run it with the following parameter settings:
 
@@ -456,7 +461,7 @@ gs.run_command(
 )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the `v.db.droprow` dialog, and run it with the following parameter settings:
 
@@ -545,7 +550,7 @@ gs.run_command("g.mapset", flags="c", mapset="climate")
 gs.run_command("g.region", n=54, s=36, w=-10, e=32, res=0.041666666666667)
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Type in `g.mapset` in the console to open the dialog, and use the following parameter settings.
 
@@ -613,7 +618,7 @@ for n in range(1, 20):
     )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 {{< video "https://ecodiv.earth/share/sdm_in_grassgis/import_climate_data.mp4" >}}
 
@@ -657,7 +662,7 @@ gs.run_command("g.region", flags="p")
 gs.run_command("r.info", map="bio_1")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Type in in the console to open the `g.region` dialog, and use the following parameter settings.
 
@@ -696,7 +701,7 @@ g.region raster=bio_1 save=region_aoi
 gs.run_command("g.region", raster="bio_1", save="region_aoi")
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Open the dialog of the `g.region` module, and run it with the following parameter settings:
 
@@ -810,7 +815,7 @@ gs.run_command(
 )
 ```
 
-## {{< iconify carbon gui size=lg >}}
+## {{< fa regular display >}}
 
 Type in `r.in.gdal` in the console to open the dialog, and use the following parameter settings.
 
